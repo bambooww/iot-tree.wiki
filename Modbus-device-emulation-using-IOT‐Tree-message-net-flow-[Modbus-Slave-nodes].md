@@ -1,0 +1,3 @@
+<img width="1308" height="633" alt="image" src="https://github.com/user-attachments/assets/c42902a4-ff7c-4c52-907e-ef6aa5f46fa7" />
+
+IOT-Tree message flow function is in the regularization of access to a variety of device data after the function block combination configuration support (intuitive and fast), through her you can in most occasions to quickly realize the processing of data - storage, conversion, sending and so on.比
