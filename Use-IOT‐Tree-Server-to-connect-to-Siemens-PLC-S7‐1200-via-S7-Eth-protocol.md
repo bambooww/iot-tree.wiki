@@ -33,4 +33,58 @@ Click on the Connector menu in the upper left corner, select "Tcp Client", and f
 
 After clicking OK, the connector configuration is completed:
 
+<img width="387" height="101" alt="image" src="https://github.com/user-attachments/assets/611704d8-4653-4265-9be8-ace4d768c234" />
 
+2.2 Configuring Channels and Devices
+
+Next, we browse through the tree root nodes in the middle and right-click to select "New Channel". Fill in the following information in the pop-up window, where the driver clicks and selects "Siemens TCP/IP Ethernet".
+
+<img width="964" height="546" alt="image" src="https://github.com/user-attachments/assets/5cf263da-5b9c-454e-bf58-c0e692c6fd2a" />
+
+Then right-click on the channel "s7" and select "New Device" to add the corresponding PLC device. In the pop-up dialog box, fill in the following information:
+
+<img width="973" height="544" alt="image" src="https://github.com/user-attachments/assets/0f93b696-b699-4fcb-9701-6612181c284d" />
+
+After completion, the addition of channel nodes and PLC device nodes is completed. Then left click on the connection terminal of "c1" to connect to the connection terminal of this device "PLC1", and release the left button to establish the association for connecting to this device:
+
+<img width="399" height="119" alt="image" src="https://github.com/user-attachments/assets/f4ca9b02-ff99-4a9b-905c-4c425b71041d" />
+
+## 2.3 Configure collected data labels
+
+Click to select the plc1 device node, and then add the data to be collected in the tags list on the right.
+
+Click the 'Add Tag' button to bring up the following tag editing window.
+
+<img width="949" height="543" alt="image" src="https://github.com/user-attachments/assets/8ee367c6-ad61-4392-a559-43ba283e2e72" />
+
+```
+The tag name must comply with the variable name specification; The address format filled in the address area is consistent with the specifications required by Siemens PLC. If you are unsure whether the address and data type are reasonable, you can click the "Automatically check address button". IOT Tree will determine the validity and standardize the format based on the current address content, and automatically set the data type. Of course, you can also click on Help to view the supported PLC address formats and ranges.
+```
+
+The following is the address format and range description document that pops up when clicking the help button:
+
+<img width="736" height="569" alt="image" src="https://github.com/user-attachments/assets/e39f9bd7-0876-408f-b407-5bcbc848b48b" />
+
+After confirmation, we added this tag:
+
+<img width="745" height="139" alt="image" src="https://github.com/user-attachments/assets/40d373eb-b77d-42c4-b8ce-a15bebcf7919" />
+
+If you don't have many data points to collect, you can simply configure all the tags(collection points) under the PLC device node. However, if there are many data points that need to be collected, it is recommended to add a tag group sub node under this device node for classification, and then add tags under different groups separately. The entire process can be completed by right clicking and using the menu items inside. We will not go into detail here. The final effect of configuring tags and tag groups is as follows:
+
+<img width="892" height="288" alt="image" src="https://github.com/user-attachments/assets/f0c61562-ccd5-4465-836b-523601ef934c" />
+
+**Note: For DB blocks, it is necessary to use TIA software without setting optimizations, so that fixed memory addresses can be allocated correctly.**
+
+If the above configurations are correct and the on-site PLC has been powered on, starting this project to the running state, you can see that both the connector and channels have entered the running state, and the collected data of the tags will also be constantly updated and changed. This completes the on-site device connection.
+
+**This project only discusses the access of S7-1200. In fact, an IOT Tree project can notify the access of various PLC data from multiple different brands by simply assigning different channels (drivers) and devices.**
+
+## 2.4 Subsequent Data Processing
+
+Based on the above basic device connection and device data organization configuration, you may need to use the following data next.
+
+* Creating Configuration Monitoring HMI Based on Tags Data
+* Share real-time tag data with other systems through relational databases
+* Regularly sending collected data to the cloud through MQTT
+
+Of course, there can be more subsequent data processing, which is basically achieved by combining and configuring the functional nodes provided by the message flow of IOT-Tree.
