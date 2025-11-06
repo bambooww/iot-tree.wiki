@@ -6,6 +6,8 @@ Welcome to the iot-tree wiki!
 
 [Use IOT‐Tree Server to connect to Siemens PLC S7‐1200 via S7 Eth protocol](https://github.com/bambooww/iot-tree/wiki/Use-IOT%E2%80%90Tree-Server-to-connect-to-Siemens-PLC-S7%E2%80%901200-via-S7-Eth-protocol)
 
+[Use IOT‐Tree Server to connect to Omron CP2E‐N series PLC via FINS protocol](https://github.com/bambooww/iot-tree/wiki/Use-IOT%E2%80%90Tree-Server-to-connect-to-Omron-CP2E%E2%80%90N-series-PLC-via-FINS-protocol)
+
 ### Hands-on sharing of practical projects on automatic monitoring of computer rooms
 
 # Protocol conversion and usage support
