@@ -87,7 +87,7 @@ After click "Ok", we added this tag.
 
 If you don't have many data points to collect, you can simply configure all the tags (collection points) under the PLC device node. However, if there are many data points that need to be collected, it is recommended to add a tag group sub node under this device node for classification, and then add tags under different groups separately. The entire process can be completed by right clicking and using the menu items inside. We will not go into detail here. The final effect of configuring tags and tag groups is as follows:
 
-<img width="1006" height="454" alt="image" src="https://github.com/user-attachments/assets/0c730102-33d4-4839-84bd-da12136b0c4e" />
+<img width="1007" height="452" alt="image" src="https://github.com/user-attachments/assets/0a66af1e-a3a5-4e36-bd49-b1ec34d97cf2" />
 
 ​
 # 3 Uses message flow MQTT nodes to send data to the cloud
