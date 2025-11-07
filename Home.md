@@ -8,6 +8,8 @@ IOT-Tree Server has been applied in many fields such as industry, agriculture, w
 
 [Accessing Omron CP2E‐N series PLC via FINS protocol](https://github.com/bambooww/iot-tree/wiki/Accessing-Omron-CP2E%E2%80%90N-series-PLC-via-FINS-protocol)
 
+[Accessing Mitsubishi Q series PLC through MC protocol](https://github.com/bambooww/iot-tree/wiki/Accessing-Mitsubishi-Q-series-PLC-through-MC-protocol)
+
 [Pushing Data by IOT‐Tree message flow MQTT module nodes](https://github.com/bambooww/iot-tree/wiki/Pushing-Data-by-IOT%E2%80%90Tree-message-flow-MQTT-module-nodes)
 
 ### Hands-on sharing of practical projects on automatic monitoring of computer rooms
