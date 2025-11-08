@@ -18,6 +18,8 @@ IOT-Tree Server has been applied in many fields such as industry, agriculture, w
 
 [Modbus device emulation using IOT‐Tree message net flow [Modbus Slave nodes]](https://github.com/bambooww/iot-tree/wiki/Modbus-device-emulation-using-IOT%E2%80%90Tree-message-net-flow-%5BModbus-Slave-nodes%5D)
 
+[IOT‐Tree connects various devices to OPC UA Server output](https://github.com/bambooww/iot-tree/wiki/IOT%E2%80%90Tree-connects-various-devices-to-OPC-UA-Server-output)
+
 # Some products using IOT-Tree
 
 
