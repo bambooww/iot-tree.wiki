@@ -66,9 +66,7 @@ According to the above figure, we have selected a signature (certificate) and en
 <img width="688" height="105" alt="image" src="https://github.com/user-attachments/assets/209c007d-0386-4b61-8519-0d9580e908e5" />
 
 
-<span style="color:red;">
-This is because under the certificate verification connection method, the client will automatically create a certificate and submit it to the OPC UA Server, but the server will automatically record the certificate for the first access and directly reject it. You need to credit the new client certificate on the IOT-Tree OPC UA Server management end
-<span>
+**`This is because under the certificate verification connection method, the client will automatically create a certificate and submit it to the OPC UA Server, but the server will automatically record the certificate for the first access and directly reject it. You need to credit the new client certificate on the IOT-Tree OPC UA Server management end.`**
 
 Returning to OPC UA Server service management, click the edit button and you will see a change in the pop-up dialog: a connection certificate appears in the rejected certificate list. You only need to click the up arrow button, set the trust, and transfer this certificate to the trust list to complete the credit operation for accessing the client. As shown in the figure below:
 
