@@ -14,7 +14,7 @@ IOT-Tree Server has been applied in many fields such as industry, agriculture, w
 
 ### Hands-on sharing of practical projects on automatic monitoring of IT room
 
-[Computer room automation monitoring handle sharing with you ‐0 overall description](https://github.com/bambooww/iot-tree/wiki/Computer-room-automation-monitoring-handle-sharing-with-you-%E2%80%900-overall-description)
+[IOT‐Tree Server Project (IT Room Monitoring) ‐ 0 overall description](https://github.com/bambooww/iot-tree/wiki/IOT%E2%80%90Tree-Server-Project-(IT-Room-Monitoring)-%E2%80%90-0-overall-description)
 
 # Protocol conversion and usage support
 
