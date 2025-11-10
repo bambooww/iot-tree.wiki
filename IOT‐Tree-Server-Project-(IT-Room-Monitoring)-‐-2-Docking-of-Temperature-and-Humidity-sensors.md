@@ -53,3 +53,96 @@ This master-slave device limitation can meet the needs of most industrial sites.
 Taking the four devices in the above figure as an example, if "Device 1" is the primary device, how should it be distinguished from the secondary devices (Device 2, Device 3, Device x). The Modbus protocol stipulates that each slave device can have a 1-byte device address (value range 1-254). The addresses of the slave devices on the same bus cannot be the same. This way, when the master device initiates a request, the first byte is the slave device address. After discovering the request data from the master device, all slave devices on the bus only need to determine the first byte to know if it is the content they should reply to. And when responding, the first byte of the data sent is also its own address.
 
 ### 0.2.3 Function code
+​
+With the above content, we can now enter the detailed transmission data of a "request response" from the master device to one of the slave devices.
+
+According to Modbus regulations, the first byte of a request initiated by a master device is the device address, and the second byte is the function code, which represents the type of request. The most commonly used data reading function code is:
+
+* 01 Read coil status
+
+Obtain the current state (ON/OFF) of a set of logic coils.In human terms, it is actually reading read-only switch values or boolean values, with 1 bit per data.
+
+Address format: 000xx
+
+* 02 Read input status
+
+Obtain the current state (ON/OFF) of a set of switch inputs. In human terms, it is actually a read-write switch or boolean value, with 1 bit per data
+
+Address format: 100xx
+
+* 03 Read and hold register
+
+Retrieve the current binary value from one or more hold registers. In human terms, it is actually reading, reading, and writing Word data, with each data being 16 bits (Word)
+
+Address format: 400xx
+
+04 Read input register
+
+Retrieve the current binary value from one or more input registers. In human terms, it is actually reading read-only Word data, with each data being 16 bits (Word)
+
+Address format: 300xx
+
+If the master device wants to write data to a slave device, these two function codes are the most commonly used
+
+05 Set single coil
+
+Forcefully set the on/off state of a logic coil. In human terms, it is actually writing a single read-write switch or boolean value, with 1 bit of data
+
+Address format: 100xx
+
+06 Pre set single register
+
+Load the specific binary value into a hold register. Speaking of human language: It is actually writing a single readable and writable Word data, with 16 bits of data (Word)
+
+Address format: 400xx
+
+The naming of the function code above is very strange. I feel that it is a legacy of the era when relays were used in history, so I have added my personal language explanation to you. In addition, in software configuration, you don't need to know these specific function codes. You just need to follow the corresponding address format, and the software itself knows which function code should be used.
+
+If you have first encountered it, you may nod a lot. It's okay, we will gradually explain the specific equipment later. You just need to know the following: each device has a data block inside, multiple data inside, and each data has its own address. These data will constantly change as the device operates. Our master device can directly obtain response data from these devices through function codes and address parameters, or write data to the slave device by writing function codes and addresses - to achieve the effect of controlling the device.
+
+If this is your first time encountering these contents and you are not confused, congratulations. The seemingly complex equipment and intimidating circuits, as well as the internal operating mechanisms of industrial sites, are about to be seen through by you. The mystery that attracts you is about to be unveiled.
+
+# 1 Installation of monitoring box and preparation for software docking
+
+We will install the monitoring box on site and connect it to 220VAC power supply, so that the box can provide us with 12V and 24V DC power. This also provides convenience for our on-site equipment installation and debugging.
+
+After each device is installed on the guide rail on site, I usually conduct separate testing or parameter settings for it. You can see that most of our devices have RS485 interfaces, and different addresses must be assigned on the bus. Due to different manufacturers, each device has its own unique address setting method. This requires the manufacturer to provide a sufficiently detailed manual.
+
+To debug the device, it is recommended that you install ModScan software. This software directly supports the Modbus protocol and is relatively compact, allowing it to simulate the main device on a computer. To use this software, you need to have a good understanding of the Modbus protocol, while also considering device limitations - some devices with weaker computing power do not allow reading too much data at once, and you also need some skills when using ModScan for testing. I only need to configure the relevant address to use the open-source project software IOT Tree. Moreover, this software is also used to configure and monitor the UI in the project, so this article will use this software as a testing and deployment tool to advance the entire process.
+
+## 1.1 Installation and brief introduction of IOT-Tree software
+You can search for IOT-Tree on GitHub, enter the project interface, and download the latest version from the release. This software only needs to be decompressed to run.
+
+[download IOT-Tree Server](https://github.com/bambooww/iot-tree/releases)
+
+After the installation and startup of this software, the documentation inside is quite comprehensive. It is recommended to take a quick look at it when you have time, and I will not go into detail here.
+
+Assuming that you have already installed and started this software on your laptop, open a browser to access the local management address http://localhost:9090/admin/ Enter the main interface of system management, click the "+Add" button above the "Local Projects" area, fill in your project name and title, and create a new project.
+​
+<img width="723" height="524" alt="image" src="https://github.com/user-attachments/assets/46120e11-5ea8-46ff-adb3-995b0e88b7c3" />
+
+Then click on the newly created project to enter the project management main page. As shown in the figure below:
+
+<img width="680" height="225" alt="image" src="https://github.com/user-attachments/assets/65df49fd-0a47-4129-8996-90934a7ebd64" />
+
+The biggest feature of IOT-Tree is the separation of device access and data organization. You can first test the device using RS485 direct connection, configure it, and then switch the access in the actual project environment. The data organization does not need to be modified.  
+
+# 2. Directly test temperature and humidity module based on RS485 interface
+
+## 2.1 Test Circuit
+
+I am using a USB-RS232-RS485 adapter cable as shown in the following figure:
+
+<img width="678" height="223" alt="image" src="https://github.com/user-attachments/assets/4426ddc4-9a00-4103-8e28-5e73333332d0" />
+
+After inserting the USB port into the computer, right-click on my computer, select "Manage", click on "Device Management" in the pop-up computer management window, and then expand "Ports (COM and LPT)" in the "Device List" on the right. You will see the following content:
+
+<img width="331" height="73" alt="image" src="https://github.com/user-attachments/assets/dfadca26-a333-4a8d-a345-7fc749caff85" />
+
+Please remember this COMX (mine is COM3), which is the port identifier for the serial port under the Windows system. Through our adapter cable, it represents the corresponding RS485 interface.
+
+Now please prepare the temperature and humidity sensor, connect a two core cable from the monitoring box to the 12V power supply, and connect the positive and negative poles of the sensor's power supply. Then use a two core cable to connect the USB-RS485 adapter to the temperature and humidity sensor. As shown in the figure below
+
+<img width="684" height="320" alt="image" src="https://github.com/user-attachments/assets/20645d33-a3d2-4bc4-86bc-8d6593933fb0" />
+
+
