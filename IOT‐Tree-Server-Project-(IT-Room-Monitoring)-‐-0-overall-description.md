@@ -39,4 +39,47 @@ The computer room requires separate water leakage monitoring and alarm for the c
 
 <img width="194" height="275" alt="image" src="https://github.com/user-attachments/assets/e12c7629-e574-4f23-8844-949fdf0930ff" />
 
+This sensor is also powered by 24V DC and provides Modbus RTU docking protocol with RS485 interface.
 
+## 1.6 Serial Server
+
+The above devices, except for the UPS of APC which directly provides Ethernet interface, are all RS485 interfaces, so a module for converting RS485 to Ethernet interface (also known as a serial port server) is required. This can enable all RS485 device data to be ultimately imported into the internal Ethernet of the data center. The module I am using supports the conversion of 3 RS485 channels to Ethernet:
+
+<img width="558" height="377" alt="image" src="https://github.com/user-attachments/assets/67464a83-6c77-4f8b-bb4e-03ee67e6af2b" />
+
+This serial server can be powered by 9-36V DC, which is very convenient to use.
+
+## 1.7 Touchscreen PC
+In order to display these monitoring indicators on the server cabinet, we have configured an industrial touch screen tablet PC that can be mounted on a standard rack. I5 CPU with 4GB of memory, supports Windows.
+
+# 2 Software selection
+## 2.1 SMS platform
+Due to the need to support SMS alerts, we chose domestic SMS service platforms that are very similar. After registration, we provide platform access keys, configure corresponding SMS templates, and then the program accesses the corresponding URL through HTTPS protocol.
+
+## 2.2 Monitoring software
+We use the open-source IOT Tree monitoring software, which can be downloaded from GitHub.
+
+# 3 Implementation steps
+Next, I will provide a detailed explanation of the entire process in the order of project preparation and actual implementation. The process of reading this series of articles is basically equivalent to participating in this project. You only need a little knowledge of circuits to quickly master the project process.
+
+During the project implementation process, I plan to provide a detailed explanation in the following sections (specific details may vary):
+
+1. Pre project preparation: mainly involves making monitoring boxes and rough circuits according to project needs
+
+2. Temperature and humidity docking: Detailed explanation of the process of docking temperature and humidity details
+
+3. Water leakage sensor docking: Detailed explanation of the process of docking the water leakage sensor
+
+4. Docking of air conditioning equipment: Detailed explanation of the detailed process of docking with VERTIV Liebert DME precision air conditioning
+
+5. UPS equipment docking: Detailed explanation of the process of docking APC UPS
+
+6. Current detection and signal docking: Detailed explanation of the process of docking the current monitoring module
+
+Production and deployment of 7 software monitoring screens: detailed explanation of IOT Tree monitoring screen configuration
+
+8 SMS docking instructions
+
+For some related knowledge points, I can also recommend which materials to read for you. Because although this project is simple, the knowledge points used are indeed very universal. You can easily apply it to other automatic monitoring projects.
+
+I hope you can derive practical project enjoyment from it and quickly master this part as part of your abilities.
