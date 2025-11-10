@@ -18,6 +18,8 @@ IOT-Tree Server has been applied in many fields such as industry, agriculture, w
 
 [IOT‐Tree Server Project (IT Room Monitoring) ‐ 1 Project Preparation](https://github.com/bambooww/iot-tree/wiki/IOT%E2%80%90Tree-Server-Project-(IT-Room-Monitoring)-%E2%80%901-Project-Preparation)
 
+[IOT‐Tree Server Project (IT Room Monitoring) ‐ 2 Docking of Temperature and Humidity sensors](https://github.com/bambooww/iot-tree/wiki/IOT%E2%80%90Tree-Server-Project-(IT-Room-Monitoring)-%E2%80%90-2-Docking-of-Temperature-and-Humidity-sensors)
+
 # 2 Protocol conversion and usage support
 
 [Modbus device emulation using IOT‐Tree message net flow [Modbus Slave nodes]](https://github.com/bambooww/iot-tree/wiki/Modbus-device-emulation-using-IOT%E2%80%90Tree-message-net-flow-%5BModbus-Slave-nodes%5D)
