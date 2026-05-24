@@ -22,6 +22,7 @@ IOT-Tree Server has been applied in many fields such as industry, agriculture, w
 
 [IOT‐Tree Server Project (IT Room Monitoring) ‐ 3 Leak Sensor Integration](https://github.com/bambooww/iot-tree/wiki/IOT%E2%80%90Tree-Server-Project-(IT-Room-Monitoring)-%E2%80%90-3-Leak-Sensor-Integration)
 
+[IOT‐Tree Server Project (IT Room Monitoring) ‐ 4: Air Conditioner Integration](https://github.com/bambooww/iot-tree/wiki/IOT%E2%80%90Tree-Server-Project-(IT-Room-Monitoring)-%E2%80%90-4:-Air-Conditioner-Integration)
 
 # 2 Protocol conversion and usage support
 
